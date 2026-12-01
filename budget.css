@@ -1,13 +1,40 @@
+/* ===== FONTS ===== */
+
+/* Load the fonts from Google Fonts. @import has to be the first rule
+   in the file, or the browser ignores it. */
+@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@300&family=Montserrat:wght@400;700&family=Source+Code+Pro&display=swap');
+
+/* ===== VARIABLES ===== */
+
+/* CSS variables for the tables. Each one is used below with var(--name),
+   so a color or size can be changed here in one place. */
+:root {
+  --headerFontSize: 16px;
+  --headerFontColor: #E7EAF1;
+  --headerFontBGColor: hsl(0 0% 0% / 0.5);
+  --headerTextAlign: center;
+  --headerBorderColor: #E7EAF1;
+  --headerBCVar: 0px;
+  --bodyTextAlign: center;
+  --bodyFontSize: 14px;
+  --evenRowsColor: #E7EAF1;
+  --oddRowsColor: #E7EAF1;
+  --evenRowsBGColor: #0000001a;
+  --oddRowsBGColor: #323232;
+}
+
+/* ===== BASICS ===== */
+
+/* Apply to every element: include padding and border in the width,
+   and remove the browser's default margins */
 * {
   box-sizing: border-box;
   margin: 0;
-  
 }
 
-.hidden1 {
+/* The JavaScript adds and removes this class to hide and show elements */
+.hidden {
   display: none;
-  height: 0px;
-  width: 0px;
 }
 
 body {
@@ -17,21 +44,6 @@ body {
   background-color: black;
   width: 100vw;
   height: 100vh;
-}
-
-#fields {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  background-color: black;
-  padding: 10px;
-  text-align: center;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Montserrat',sans-serif;
-  width: 100vw;
-  height: 100vh;
-  
 }
 
 p {
@@ -52,32 +64,8 @@ input {
   text-align: center;
   margin: 5px;
   width: 250px;
-}
-
-.inputs {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-}
-
-.reset {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-#breakdown {
-  margin: 10px 10px 30px 10px;
-  height: auto;
-  background-color: rgba(69, 69, 69, 0.714);
-  box-shadow: 0 0 10px white;
-  border-radius: 50px;
-  padding: 20px;
-  width: 70vw;
-  font-family: 'Dosis', sans-serif;
- 
+  /* Inputs and buttons do not use the page font unless you set it */
+  font-family: 'Montserrat', sans-serif;
 }
 
 button {
@@ -91,28 +79,56 @@ button {
   border-radius: 50px;
   margin: 10px;
   width: 150px;
+  font-family: 'Montserrat', sans-serif;
 }
 
+/* When the mouse is over a button, make it a little bigger and glow */
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgb(140, 255, 245);
+}
 
-:root {
-  --headerFontSize: 16px;
-  --headerFontColor: #E7EAF1;
-  --headerFontWeight: 0;
-  --headerFontBGColor: hsl(0 0% 0% / 0.5);
-  --headerTextAlign: center;
-  --bodyTextAlign: center;
-  --headerBorderColor: #E7EAF1;
-  --headerBCVar: 0px;
-  --bodyFontSize: 14px;
-  --evenRowsColor: #E7EAF1;
-  --oddRowsColor: #E7EAF1;
-  --evenRowsBGColor: #0000001a;
-  --oddRowsBGColor: #323232;
-  --cellPaddingHVar: 15px;
-  --cellPaddingVVar: 15px;
-  --rowsBorderColor: hsl(0 0% 100%);
-  --rowsBorderWidth: 2px;
-  --text-color: #E7EAF1;
+/* While a button is being clicked, swap its colors */
+button:active {
+  color: black;
+  background-color: #E7EAF1;
+}
+
+/* ===== FORM ===== */
+
+/* The area that holds the intro, the inputs and the messages */
+#formScreen {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  background-color: black;
+  padding: 10px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Stack the inputs and buttons in a centered column */
+.inputColumn {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== RESULTS ===== */
+
+/* The area that holds the tables, buttons and breakdown */
+#resultsScreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
 }
 
 table {
@@ -122,30 +138,35 @@ table {
   text-transform: uppercase;
   border-radius: 50px;
   margin-bottom: 25px;
-
-  
-  
 }
 
-td {
-  font-size: var(--bodyFontSize);
+thead {
+  text-align: var(--headerTextAlign);
+  font-size: var(--headerFontSize);
+  letter-spacing: 0.002em;
+  color: var(--headerFontColor);
+  background-color: var(--headerFontBGColor);
+  border: var(--headerBCVar) solid var(--headerBorderColor);
+  font-family: 'Montserrat', sans-serif;
 }
 
 tbody tr {
-  border-bottom: 1px solid #dddddd;
-  min-height: 100px;
   text-align: var(--bodyTextAlign);
   border: none;
   font-family: 'Dosis', sans-serif;
 }
 
 th,
-td
-{
+td {
   padding: 20px;
-  
 }
 
+td {
+  font-size: var(--bodyFontSize);
+}
+
+/* nth-child(even) and nth-child(odd) pick every other row,
+   so the rows alternate colors */
 tbody tr:nth-child(even) {
   color: var(--evenRowsColor);
   background-color: var(--evenRowsBGColor);
@@ -156,153 +177,130 @@ tbody tr:nth-child(odd) {
   background-color: var(--oddRowsBGColor);
 }
 
-thead {
-  text-align: var(--headerTextAlign);
-  text-transform: uppercase;
-  font-size: var(--headerFontSize);
-  font-weight: var(--headerFontWeight);
-  letter-spacing: 0.002em;
-  color: var(--headerFontColor) !important;
-  background-color: var(--headerFontBGColor);
-  border: var(--headerBCVar) solid var(--headerBorderColor);
-  font-family: 'Montserrat', sans-serif;
-}
-
-.budgetTable {
+/* The row of Start Over, Breakdown and Copy Info buttons */
+.resultsButtons {
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 100vw;
-  margin: 0;
 }
 
-#copy {
-  cursor:context-menu;
+/* The box that shows the full breakdown text */
+#breakdownText {
+  margin: 10px 10px 30px 10px;
+  height: auto;
+  background-color: rgba(69, 69, 69, 0.714);
+  box-shadow: 0 0 10px white;
+  border-radius: 50px;
+  padding: 20px;
+  width: 70vw;
+  font-family: 'Dosis', sans-serif;
 }
 
+/* ===== ANIMATED HEADER ===== */
 
-
-button:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 10px rgb(140, 255, 245);
-}
-
-button:active {
-  color: black;
-  background-color: #E7EAF1;
-}
-
-
-/* animated header */
-
-#container {
-  color:#E7EAF1;
+/* "Monthly ___ Budget!" with the middle word flipping between
+   needs, savings and wants */
+#introTitle {
+  color: #E7EAF1;
   text-transform: uppercase;
-  font-size:40px;
-  font-weight:bold;
-  width:100%;
-  display:block;
+  font-size: 40px;
+  font-weight: bold;
+  width: 100%;
+  display: block;
 }
 
-#flip {
-  height:70px;
-  overflow:hidden;
+/* A window 70px tall. overflow: hidden cuts off the words outside it,
+   so only one word shows at a time */
+#wordFlip {
+  height: 70px;
+  overflow: hidden;
 }
 
-#flip > div > div {
-  color:#fff;
+#wordFlip > div > div {
+  color: #fff;
   border-radius: 50px;
   height: 60px;
-  margin-bottom:35px;
-  display:inline-block;
+  margin-bottom: 35px;
+  display: inline-block;
 }
 
-#flip div:first-child {
+/* Run the "show" animation, which slides the words up and down */
+#wordFlip div:first-child {
   animation: show 4s linear infinite;
 }
 
-
-#flip div div {
-  background:#42c58a;
+/* A background color for each word */
+#wordFlip div div {
+  background: #42c58a;
 }
 
-#flip div:first-child div {
-  background:#4ec7f3;
+#wordFlip div:first-child div {
+  background: #4ec7f3;
 }
 
-#flip div:last-child div {
-  background:#DC143C;
+#wordFlip div:last-child div {
+  background: #DC143C;
 }
 
+/* Move the words by changing margin-top. Each pause (5% to 33%,
+   38% to 66%, 71% to 99.99%) holds one word in the window. */
 @keyframes show {
-  0% {margin-top:-270px;}
-  5% {margin-top:-180px;}
-  33% {margin-top:-180px;}
-  38% {margin-top:-90px;}
-  66% {margin-top:-90px;}
-  71% {margin-top:0px;}
-  99.99% {margin-top:0px;}
-  100% {margin-top:-270px;}
+  0% { margin-top: -270px; }
+  5% { margin-top: -180px; }
+  33% { margin-top: -180px; }
+  38% { margin-top: -90px; }
+  66% { margin-top: -90px; }
+  71% { margin-top: 0px; }
+  99.99% { margin-top: 0px; }
+  100% { margin-top: -270px; }
 }
 
-@import url('https://fonts.googleapis.com/css?family=Roboto:700');
+/* ===== TYPING ANIMATION ===== */
 
-@import url('https://fonts.googleapis.com/css2?family=Poiret+One&display=swap');
+/* Grow the width from 0, so the text appears one letter at a time */
+@keyframes animated-text {
+  from { width: 0; }
+  to { width: 60vw; }
+}
 
-@import url('https://fonts.googleapis.com/css2?family=Amatic+SC&family=Dosis:wght@300&display=swap');
+/* Fade the cursor line in and out so it blinks */
+@keyframes animated-cursor {
+  from { border-right-color: rgba(0, 255, 0, 0.75); }
+  to { border-right-color: transparent; }
+}
 
+/* ===== SCREEN SIZES ===== */
+
+/* Screens 700px wide or wider: type out the messages with a blinking cursor */
 @media (min-width: 700px) {
-
-
-  #monthly, #warning {
-    border-right: solid 3px rgba(0,255,0,.75);
+  #expensesPrompt,
+  #successMessage {
+    border-right: solid 3px rgba(0, 255, 0, 0.75);
     white-space: nowrap;
-    overflow: hidden;    
-    font-family: 'Source Code Pro', monospace;  
+    overflow: hidden;
+    font-family: 'Source Code Pro', monospace;
     font-size: 16px;
-    color: rgba(255,255,255,.70);
-    animation: animated-text 2s steps(35,end) 0.1s 1 normal both,
-    animated-cursor 600ms steps(35,end) infinite;
-  }
-  
-  /* text animation */
-  
-  @keyframes animated-text{
-    from{width: 0;}
-    to{width: 60vw;}
-  }
-  
-  /* cursor animations */
-  
-  @keyframes animated-cursor{
-    from{border-right-color: rgba(0,255,0,.75);}
-    to{border-right-color: transparent;}
+    color: rgba(255, 255, 255, 0.70);
+    animation: animated-text 2s steps(35, end) 0.1s 1 normal both,
+      animated-cursor 600ms steps(35, end) infinite;
   }
 }
 
+/* Screens 600px wide or narrower: make things wider to fit small screens */
 @media (max-width: 600px) {
-  
   table {
     width: 90vw;
   }
 
-.reset {
-  width: 100vw;
-}
-
-  .reset p {
-    width: 95vw;
-    padding: 15px;
-    
+  .resultsButtons {
+    width: 100vw;
   }
 
-  .conclusion {
+  #emergencyMessage {
     width: 80vw;
   }
 
-  #breakdown {
+  #breakdownText {
     width: 90vw;
   }
-  
 }

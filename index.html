@@ -10,12 +10,12 @@
 </head>
 
 <body>
-    <div id="fields">
+    <div id="formScreen">
 
-        <div id="intro" class="messages">
-            <div id="container">
+        <div id="intro">
+            <div id="introTitle">
                 Monthly
-                <div id="flip">
+                <div id="wordFlip">
                     <div>
                         <div>💰needs💰</div>
                     </div>
@@ -30,74 +30,67 @@
             </div>
         </div>
 
-        <div class="inputs">
+        <div class="inputColumn">
 
-                <button id="start">Begin</button>
-                <input type="text" placeholder="Name" id="name" class="hidden1">
-                <input type="text" placeholder="Monthly Salary" id="salary" class="hidden1">
-                <button id="begin" class="hidden1">Submit</button>
+                <button id="beginButton">Begin</button>
+                <input type="text" placeholder="Name" id="nameInput" class="hidden">
+                <input type="text" placeholder="Monthly Salary" id="salaryInput" class="hidden">
+                <button id="detailsSubmit" class="hidden">Submit</button>
             
 
             
-                <p id="welcome" class="hidden1"></p>
-                <p id="monthly" class="hidden1">Please fill in your monthly expenses💰</p>
-                <input type="text" id="food" placeholder="food" class="hidden1">
-                <p class="food"></p>
-                <input type="text" id="housing" placeholder="housing" class="hidden1">
-                <p class="housing"></p>
-                <input type="text" id="bills" placeholder="bills/loans" class="hidden1">
-                <p class="bills"></p>
-                <input type="text" id="healthcare" placeholder="healthcare" class="hidden1">
-                <p class="healthcare"></p>
-                <input type="text" id="transportation" placeholder="transportation" class="hidden1">
-                <p class="transportation"></p>
-                <input type="text" id="essentials" placeholder="essentials" class="hidden1">
-                <p class="essentials"></p>
-                <button class="hidden1" id="submitNeed">Submit</button>
+                <p id="expensesPrompt" class="hidden">Please fill in your monthly expenses💰</p>
+                <input type="text" id="foodInput" placeholder="food" class="hidden">
+                <input type="text" id="housingInput" placeholder="housing" class="hidden">
+                <input type="text" id="billsInput" placeholder="bills/loans" class="hidden">
+                <input type="text" id="healthcareInput" placeholder="healthcare" class="hidden">
+                <input type="text" id="transportationInput" placeholder="transportation" class="hidden">
+                <input type="text" id="essentialsInput" placeholder="essentials" class="hidden">
+                <button class="hidden" id="expensesSubmit">Submit</button>
+                <p id="inputError" class="hidden"></p>
         
 
-            <p id="warning" class="hidden1"></p>
-            <p id="warning2" class="hidden1"></p>
+            <p id="successMessage" class="hidden"></p>
+            <p id="overBudgetMessage" class="hidden"></p>
         
 
-                <p class="conclusion hidden1" id="conclusion"></p>
-                <input type="text" class="hidden1" placeholder="emergency fund" id="emergencyInput">
-                <p class="emergencyValue"></p>
-                <button id="emergency" class="hidden1">Submit</button>
+                <p class="hidden" id="emergencyMessage"></p>
+                <input type="text" class="hidden" placeholder="emergency fund" id="emergencyInput">
+                <button id="emergencySubmit" class="hidden">Submit</button>
     </div>
     </div>
 
 
 
 
-    <div id="budgetTable" class="budgetTable hidden">
-        <div id="table1" class="hidden1">
+    <div id="resultsScreen">
+        <div id="budgetTable" class="hidden">
             <table>
                 <thead>
                     <tr>
-                        <th id="person" colspan="2"></th>
+                        <th id="budgetHeading" colspan="2"></th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>Monthly Income</td>
-                        <td id="income"></td>
+                        <td id="incomeValue"></td>
                     </tr>
                     <tr>
                         <td>Monthly Expenses</td>
-                        <td id="monthlyExpenses"></td>
+                        <td id="expensesValue"></td>
                     </tr>
                     <tr>
                         <td>Remaining Needs Fund</td>
-                        <td id="needs"></td>
+                        <td id="needsValue"></td>
                     </tr>
                     <tr>
                         <td>Remaining Wants Fund</td>
-                        <td id="wants"></td>
+                        <td id="wantsValue"></td>
                     </tr>
                     <tr>
                         <td>Remaining Savings Fund</td>
-                        <td id="savings"></td>
+                        <td id="savingsValue"></td>
                     </tr>
                 </tbody>
             </table>
@@ -105,7 +98,7 @@
 
 
 
-        <div id="table3" class="hidden1">
+        <div id="emergencyTable" class="hidden">
             <table>
                 <thead>
                     <tr>
@@ -115,18 +108,18 @@
                 <tbody>
                     <tr>
                         <td>Invested</td>
-                        <td id="funds"></td>
+                        <td id="investedValue"></td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <div class="reset">
-            <button id="startOver" class="hidden1">Start Over</button>
-            <button id="breakdownList" class="copy hidden1">Breakdown</button>
-            <button id="clipboard" class="clipboard hidden1">Copy Info</button>
+        <div class="resultsButtons">
+            <button id="startOverButton" class="hidden">Start Over</button>
+            <button id="breakdownButton" class="hidden">Breakdown</button>
+            <button id="copyButton" class="hidden">Copy Info</button>
         </div>
-        <p id="breakdown" class="hidden1"></p>
+        <p id="breakdownText" class="hidden"></p>
     
     </div>
     
